@@ -12,7 +12,7 @@
 ## Sources and scope
 
 - Requirements: `requirements/user-stories/sprint-01/US-001` through `US-008`, with the original `requirements/source/Product_Requirement_Doc.md` for provenance. Sprint 1 story acceptance criteria and embedded project decisions are the immediate oracles.
-- Existing design inventory: `coverage/sprint-01/traceability-matrix.md`, `coverage/sprint-01/coverage-analysis.md`, and 40 case IDs across the eight workbooks in `test-cases/sprint-01/`.
+- Existing design inventory: `coverage/sprint-01/traceability-matrix.md`, `coverage/sprint-01/coverage-analysis.md`, and 44 case IDs across the eight workbooks in `test-cases/sprint-01/`.
 - In scope: API, Web, Android and iOS authentication; market/language selection and cart effects; session persistence, expiry and logout; Mobile lifecycle and deep links. Execute shared Mobile cases independently on Android and iOS.
 - Outside this Sprint 1 session plan: detailed deep-link `lang` and `hydrateCart` effects; checkout completion, order management, other persona downstream behavior, chaos/performance, and the broader PRD suite. These need separately scoped coverage, not an implied pass or waiver.
 
@@ -33,7 +33,7 @@ Design coverage means a case is mapped, **not** that behavior passed. All execut
 | US-007 AC1–AC4 | R-SESSION / P1 | Web/Mobile manual logout, client-state clearing, server-token boundary; TC-028–030 | Mapped | Not run; disposable state and approved request observation required |
 | US-008 AC1–AC6 | R-DEEPLINK, R-SESSION / P0–P1 | In-memory lifecycle, injected-token validation/precedence, reset and market effects; TC-031–039 | AC3 partial by explicit Sprint 1 scope; others mapped | Not run; separate Android and iOS attempts and token/cart fixtures required |
 
-**Baseline denominator:** 40 numbered ACs: 35 mapped, 2 partial (US-004 AC2; US-008 AC3), 3 blocked for setup (US-005 AC3; US-006 AC1/AC5), 0 unmapped. The independent US-004 session-isolation rule is mapped separately. Existing workbooks contain 40 case IDs, not 40 total platform executions.
+**Baseline denominator:** 40 numbered ACs: 35 mapped, 2 partial (US-004 AC2; US-008 AC3), 3 blocked for setup (US-005 AC3; US-006 AC1/AC5), 0 unmapped. The independent US-004 session-isolation rule is mapped separately. Existing workbooks contain 44 case IDs, not 40 total platform executions.
 
 ## Strategy and sequence for one QA member
 
@@ -47,7 +47,7 @@ Run order is by potential consequence, not measured defect probability. No incid
 
 ## Capacity and schedule
 
-One QA member performs the work serially; Android and iOS are separate execution tracks. The estimates are provisional **person-hours**, not elapsed calendar time. They assume the 40 cases are already designed; authoring means refinement, not writing all cases anew.
+One QA member performs the work serially; Android and iOS are separate execution tracks. The estimates are provisional **person-hours**, not elapsed calendar time. They assume the 44 cases are already designed; authoring means refinement, not writing all cases anew.
 
 | Work package | Estimated hours | Dependency |
 | --- | ---: | --- |
@@ -85,3 +85,8 @@ QA availability per week, sprint start/end, parallel stakeholder availability, a
 | Sprint schedule and allocation | No committed date or utilization until actual QA hours/week, build dates, device inventory and Xcode host are confirmed | PM provides schedule inputs; QA re-estimates after setup check |
 
 Residual risk remains in exact pricing, controlled expiry/version behavior, and deferred deep-link details until the named prerequisites or follow-on scope are resolved. Any decision to accept that risk or authorize release remains with the user/project decision owner.
+
+
+## Review revision — 2026-12-19
+
+The eight workbooks now use the current 25-column template and contain 44 cases. See the [pre-execution review](../coverage/sprint-01/test-case-review.md) for corrected missing expectations, additional recovery, market-header and session-isolation coverage, automation rationale and readiness gaps. Existing effort ranges remain provisional and need reassessment for the expanded cases and fixtures. All cases remain Not run; approval of execution prerequisites remains pending.

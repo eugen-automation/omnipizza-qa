@@ -1,6 +1,6 @@
 # OmniPizza Sprint 1 — coverage, priorities and gaps
 
-**Scope and provenance:** [US-001–US-008](../../requirements/user-stories/sprint-01/), whose acceptance criteria include the Sprint 1 project decisions, and the [original PRD](../../requirements/source/Product_Requirement_Doc.md). RF identifiers in this analysis refer to the stories' decision provenance, not to a separate refinement file. The [40 numbered ACs](./traceability-matrix.md) are the design-coverage denominator. The [test-case suite](../../test-cases/sprint-01/) contains 40 case IDs in eight `.xlsx` workbooks, one per story/ticket; shared Android/iOS cases require distinct executions. No application tests or implementation were inspected. No case has been executed.
+**Scope and provenance:** [US-001–US-008](../../requirements/user-stories/sprint-01/), whose acceptance criteria include the Sprint 1 project decisions, and the [original PRD](../../requirements/source/Product_Requirement_Doc.md). RF identifiers in this analysis refer to the stories' decision provenance, not to a separate refinement file. The [40 numbered ACs](./traceability-matrix.md) are the design-coverage denominator. The [test-case suite](../../test-cases/sprint-01/) contains 44 case IDs in eight `.xlsx` workbooks, one per story/ticket; shared Android/iOS cases require distinct executions. No application tests or implementation were inspected. No case has been executed.
 
 ## Coverage analysis
 
@@ -84,3 +84,8 @@ All **live execution** remains Not run. The toolkit's [execution safety gate](..
 - **Session market observability:** TC-020 proves cross-session cart isolation, but the PRD does not specify `GET /api/session` response fields, so exact stored-market payload assertion is not designed. If that contract is needed, source it before adding an assertion.
 - **Scope exclusions:** Detailed `lang`/`hydrateCart` deep-link effects, tab closure/browser restart persistence, other personas' downstream chaos behavior, checkout completion, and order management are not part of these Sprint 1 session cases. Their omission is not a claimed application defect.
 - **Execution records:** When authorized to run, record separate Web, Android, iOS, and API attempts with build, environment, synthetic data, expected/actual results, and sanitized evidence. Until then, every case remains **Not run**.
+
+
+## Review revision — 2026-12-19
+
+The eight workbooks now use the current 25-column template and contain 44 cases. See the [pre-execution review](test-case-review.md) for corrected missing expectations, additional recovery, market-header and session-isolation coverage, automation rationale and readiness gaps. Existing effort ranges remain provisional and need reassessment for the expanded cases and fixtures. All cases remain Not run; approval of execution prerequisites remains pending.
