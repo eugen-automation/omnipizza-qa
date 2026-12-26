@@ -1,0 +1,53 @@
+﻿"","Requirement / Ticket ID:","US-005","","Execution Date:","","","Build / App Version:","","","","","","","","","","","","","","","","",""
+"","Created By:","","","Executed By:","","","Environment:","","","","","","","","","","","","","","","","",""
+"","","","","","","","Execution Configuration:","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"Test 
+Case 
+ID","Title","User Story/
+Ticket Link","Requirement/
+Business Rule","Platform","Risk/Priority","Preconditions","Test Data","Test Steps","Expected 
+Result","Execution 
+Status","Cleanup/
+Reset","Comments","Defect ID/
+Link","Classification","Expected 
+Result 
+Source","Automation 
+Target","Automated 
+Test Reference","Interface","Category","Design Status","Evidence Reference","Feasible Automation Target","Automation Decision","Automation Rationale / Limitations"
+"TC-021","Valid session and stored client data survive reload","US-005","US-005 AC1–AC2, AC4; PRD §§3.1, 6.2; decision RF-011.","Web","R-SESSION / P0 — reload could disrupt an active order or lose user state.","Logged in with a valid JWT; set distinct synthetic country, cart, profile, and last-order values in the client through the applicable flows or an approved fixture.","standard_user / pizza123; market US; one known cart item; synthetic profile QA Sample, 123 Test Street, 55501001; one synthetic last order supplied by an approved fixture.","1. Record populated auth, country, cart, profile and last-order fixture values and inspect the corresponding browser storage before reload.
+2. Reload while the JWT remains valid.
+3. Inspect restored client values and browser storage.","1. Each named storage category contains its expected fixture state.
+2. Authentication remains active after reload.
+3. Auth, country, cart, profile and last-order values match their recorded pre-reload values.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","A synthetic last order and setup route are needed; no production order is used.","","Confirmed requirement","1. US-005 AC2; PRD §3.1 [Sprint 1 approved story / PRD baseline]
+2. US-005 AC1; PRD §6.2 [Sprint 1 approved story / PRD baseline]
+3. US-005 AC4; RF-011 [Sprint 1 approved story / PRD baseline]","Web UI / Playwright","","UI","Regression / state transition","Ready","","TBD","Proposed new","Browser reload/storage transition requires browser state; known cart, profile and last-order fixtures required. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-022","Version transition clears auth and returns to login","US-005","US-005 AC3; PRD §6.2; decision RF-012.","Web","R-SESSION / P1 — stale auth can leave a client in an invalid state.","Valid authenticated Web state; synthetic non-auth client data present; an approved way to present a different release key/version.","standard_user; market US; known synthetic cart/profile/last-order values; release key/version A then B.","1. Load the Web client with release key/version B after state was stored under A.
+2. Inspect the other browser-stored client data.","1. Client returns to login and stored auth is cleared.
+2. Country, cart, profile, and last-order data are not cleared by this version-change rule.","Not run","Restore the original release-key fixture and discard the isolated browser state.","The project decision defines the outcome but not a release-key fixture or safe version-switch mechanism; execution setup is blocked until one is supplied.
+Design oracle is sourced; the required observation/setup is unresolved, so execution readiness is open.","","Confirmed requirement","1. US-005 AC3; RF-012 [Sprint 1 approved story / PRD baseline]
+2. US-005 AC3; RF-012 [Sprint 1 approved story / PRD baseline]","Web UI / Playwright","","UI","Regression / state transition","Draft","","TBD","Deferred","Browser/release interaction; controlled A-to-B version switch missing. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""

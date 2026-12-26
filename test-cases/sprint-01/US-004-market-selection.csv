@@ -1,0 +1,104 @@
+﻿"","Requirement / Ticket ID:","US-004","","Execution Date:","","","Build / App Version:","","","","","","","","","","","","","","","","",""
+"","Created By:","","","Executed By:","","","Environment:","","","","","","","","","","","","","","","","",""
+"","","","","","","","Execution Configuration:","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"Test 
+Case 
+ID","Title","User Story/
+Ticket Link","Requirement/
+Business Rule","Platform","Risk/Priority","Preconditions","Test Data","Test Steps","Expected 
+Result","Execution 
+Status","Cleanup/
+Reset","Comments","Defect ID/
+Link","Classification","Expected 
+Result 
+Source","Automation 
+Target","Automated 
+Test Reference","Interface","Category","Design Status","Evidence Reference","Feasible Automation Target","Automation Decision","Automation Rationale / Limitations"
+"TC-014","No market is preselected and login requires one","US-004","US-004 AC1, AC6; PRD §§3.1–3.2, 6.3; decision RF-008.","Web & Mobile","R-MARKET / P0 — an unintended market can affect currency and checkout rules.","Fresh signed-out login screen with no prior market selection.","standard_user / pizza123; no market selected.","1. Inspect market choices on the fresh login screen.
+2. Inspect the initial selection.
+3. Enter valid credentials and attempt login without selecting a market.","1. MX, US, CH and JP are available.
+2. No market is preselected.
+3. Login cannot be submitted until a market is selected.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","Exact validation copy and control behavior are not specified; only submission prevention is asserted.
+Record Android and iOS attempts separately; Web also requires a separate attempt.","","Confirmed requirement","1. US-004 AC1; PRD §6.3 [Sprint 1 approved story / PRD baseline]
+2. US-004 AC6; RF-008 [Sprint 1 approved story / PRD baseline]
+3. US-004 AC6; RF-008 [Sprint 1 approved story / PRD baseline]","TBD","","UI","Business rule / UI state","Ready","","TBD","Proposed new","Preferred Web UI / Playwright and Mobile UI / Maestro or Appium; select independently by platform and observation need. Conditional login UI and submission prevention; include supported choices, no inferred widget behavior. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-015","Each supported market applies its default language","US-004","US-004 AC1–AC3, AC6; PRD §6.3; decision RF-008.","Web & Mobile","R-MARKET / P0 — wrong market/language disrupts the ordering journey.","Fresh signed-out state for each row.","standard_user / pizza123; rows MX→es, US→en, CH→de, JP→ja.","1. Select the row's market and log in.
+2. Observe the client language.
+3. Verify the market association against the new JWT sid using an approved session-state observation.","1. Authentication succeeds with the selected market.
+2. Client default language matches the row's mapping.
+3. The new JWT sid session is associated with the selected market.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","Execute every market/platform combination independently. The exact session API response fields and approved observation mechanism are unspecified; step 3 needs a session-state contract before execution. Do not infer backend association from client display.
+Record Android and iOS attempts separately; Web also requires a separate attempt.
+Design oracle is sourced; the required observation/setup is unresolved, so execution readiness is open.","","Confirmed requirement","1. US-001 AC3; US-004 AC6 [Sprint 1 approved story / PRD baseline]
+2. US-004 AC3; PRD §6.3 [Sprint 1 approved story / PRD baseline]
+3. US-004 AC6; RF-008 [Sprint 1 approved story / PRD baseline]","TBD","","Other","Business rule / mapping","Draft","","TBD","Deferred","Preferred Web UI / Playwright and Mobile UI / Appium; select independently by platform and observation need. Market choice, client default language and server session association cross an integration boundary; backend state contract is missing. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-016","Market selection influences downstream currency, price and checkout fields","US-004","US-004 AC2; PRD §§6.3, 6.5, 6.9, 11.1–11.2.","Web & Mobile","R-MARKET / P0 — wrong market can affect displayed price and required order data.","Authenticated via the row's market; catalog and checkout screens accessible.","Rows: MX/MXN/colonia, US/USD/zip_code, CH/CHF/plz, JP/JPY/prefectura; same PRD catalog pizza and cart configuration per row. PRD currency baselines: MXN=17.55, USD=1.0, CHF=0.7823, JPY=157.89.","1. Open the catalog in the selected market and inspect the same pizza's displayed price.
+2. Open checkout with a configured cart item and inspect the market-specific required field.","1. Price is displayed in the row's currency, with zero decimals for JPY and two for MXN, USD and CHF. Exact amount remains deferred pending the base-price fixture.
+2. The row's market-specific required checkout field is present as required (MX colonia; US zip_code; CH plz; JP prefectura).","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","Numeric amount coverage is partial pending versioned catalog/base-price fixture. Required field designation must be observable; if UI marking is unspecified, use an approved validation observation without completing checkout.
+Record Android and iOS attempts separately; Web also requires a separate attempt.","","Confirmed requirement","1. US-004 AC2; PRD §§6.3, 6.5 [Sprint 1 approved story / PRD baseline]
+2. US-004 AC2; PRD §6.9 [Sprint 1 approved story / PRD baseline]","TBD","","UI","Business rule / integration","Ready","","TBD","Proposed new","Preferred Web UI / Playwright and Mobile UI / Maestro or Appium; select independently by platform and observation need. UI localized currency/field presentation across markets; exact numeric oracle fixture missing; no full checkout required. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-017","Switzerland toggle changes client language sent to catalog","US-004","US-004 AC4, AC7; PRD §§6.3–6.4; decision RF-009.","Web & Mobile","R-MARKET / P1 — catalog language may diverge from selected UI language.","Signed in with market CH; catalog and approved catalog-header observation available.","standard_user / pizza123; CH; toggle DE then FR.","1. Request the CH catalog in its default language.
+2. Select FR and request the catalog again.
+3. Select DE and request the catalog again.","1. Catalog request sends X-Language: de.
+2. Catalog request sends X-Language: fr.
+3. Catalog request sends X-Language: de.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","Request-header evidence requires an approved inspection method at execution time.
+Record Android and iOS attempts separately; Web also requires a separate attempt.","","Confirmed requirement","1. US-004 AC3, AC7; RF-009 [Sprint 1 approved story / PRD baseline]
+2. US-004 AC4, AC7; RF-009 [Sprint 1 approved story / PRD baseline]
+3. US-004 AC4, AC7; RF-009 [Sprint 1 approved story / PRD baseline]","TBD","","Other","State transition / localization","Ready","","TBD","Proposed new","Preferred Web UI / Playwright and Mobile UI / Appium; select independently by platform and observation need. Client-to-catalog header integration; requires observable outgoing requests and CH toggle locators. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-018","Omitted X-Language defaults to English","US-004","US-004 AC7; PRD §6.4; decision RF-009.","Shared","R-MARKET / P1 — direct API consumers need a defined fallback.","Valid JWT and supported X-Country-Code.","standard_user token; X-Country-Code: US; omit X-Language.","1. Request GET /api/pizzas with X-Country-Code: US and X-Language: en as the reference.
+2. Repeat the same request with X-Language omitted.
+3. Compare name/description for the same catalog items.","1. Status 200; English-request catalog obtained.
+2. Status 200.
+3. Corresponding name/description values match the explicit en reference for the same stable catalog item IDs.","Not run","Discard the isolated API request context and any test token.","Use a stable standard_user catalog fixture between requests. Comparing the English reference avoids inventing exact text; independent language-content verification needs approved catalog translations.","","Confirmed requirement","1. PRD §§6.4, 8 [Sprint 1 approved story / PRD baseline]
+2. US-004 AC7; PRD §§6.4, 8 [Sprint 1 approved story / PRD baseline]
+3. US-004 AC7; PRD §6.4 [Sprint 1 approved story / PRD baseline]","API / Contract","","API","Contract / default","Ready","","TBD","Proposed new","Compare explicit/en fallback at API layer; stable catalog fixture and version required. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-019","Changed market cannot rehydrate old-market items","US-004","US-004 AC5, AC8; PRD §§6.3, 6.7.1; decision RF-010.","Web & Mobile","R-SESSION / P0 — stale cart items could cross market boundaries.","Authenticated in US; both client and backend carts contain a known synthetic item in the same JWT sid session.","standard_user / pizza123; US then MX; one PRD pizza ID provided by the approved catalog fixture.","1. Change market from US to MX.
+2. Query GET /api/cart for the same JWT sid using X-Country-Code: MX.
+3. Open checkout with an empty local cart.
+4. For Web only, inspect the empty-cart checkout view.","1. Client cart is empty.
+2. The backend cart contains no items from the pre-change cart.
+3. Checkout does not rehydrate any pre-change items.
+4. Web empty checkout presents the start-order CTA; exact wording is not specified.","Not run","After the cart assertions, remove the seeded cart items from the test sessions and discard their session state.","A deterministic disposable catalog item and backend-cart setup are needed for execution, not invented here.
+Record Android and iOS attempts separately; Web also requires a separate attempt.","","Confirmed requirement","1. US-004 AC5; PRD §6.3 [Sprint 1 approved story / PRD baseline]
+2. US-004 AC8; RF-010; PRD §6.7.1 [Sprint 1 approved story / PRD baseline]
+3. US-004 AC8; RF-010 [Sprint 1 approved story / PRD baseline]
+4. PRD §11.1; US-004 AC5, AC8 [Sprint 1 approved story / PRD baseline]","TBD","","Other","Integration / UI state","Ready","","TBD","Proposed new","Preferred Web UI / Playwright and Mobile UI / Appium; select independently by platform and observation need. Verify distinct local clearing, backend clearing and checkout hydration on a real cross-layer path; disposable cart/observation required. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-020","Concurrent logins for one username isolate backend carts by JWT sid","US-004","US-004 BR session scope; PRD §6.7.1; decision RF-008.","Shared","R-SESSION / P0 — session mixing exposes one login's cart to another.","Two independent successful logins for standard_user; synthetic cart item available.","Same standard_user / pizza123 credentials; distinct JWTs; markets US and MX.","1. Establish two independent standard_user login JWTs and associate session A with US and B with MX through the approved market setup.
+2. Seed a known cart item only in A and retrieve A's cart with its token and US header.
+3. Retrieve B's cart with its token and MX header.","1. The two login sessions have distinct sid claims.
+2. A contains its seeded item.
+3. B does not contain the item seeded only in A.","Not run","After the cart assertions, remove the seeded cart items from the test sessions and discard their session state.","Session B's market retention is not asserted because the PRD does not specify GET /api/session response fields; cart isolation is asserted.","","Confirmed requirement","1. US-004 BR; PRD §6.7.1 [Sprint 1 approved story / PRD baseline]
+2. US-004 BR; PRD §§6.7.1, 8 [Sprint 1 approved story / PRD baseline]
+3. US-004 BR; PRD §6.7.1 [Sprint 1 approved story / PRD baseline]","API / Contract","","API","Security / isolation","Ready","","TBD","Proposed new","API session-isolation contract; distinct issued sid values and disposable cart fixture required. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-040","MX, US and JP catalog requests use selected market language","US-004","US-004 AC3, AC7; PRD §§6.3–6.4; decision RF-009.","Web & Mobile","R-MARKET / P1 — catalog language can diverge from selected market.","Fresh authenticated client in each row's selected market; request-header observation available.","MX→es, US→en, JP→ja; standard_user.","1. Open the catalog for each market row.","1. GET /api/pizzas carries X-Language matching the row.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","Observe headers through an approved method; no raw captures are required for design.
+Record Android and iOS attempts separately; Web also requires a separate attempt.","","Confirmed requirement","1. US-004 AC3, AC7; RF-009 [Sprint 1 approved story / PRD baseline]","TBD","","Other","Contract / localization","Ready","","TBD","Proposed new","Preferred Web UI / Playwright and Mobile UI / Appium; select independently by platform and observation need. Client header contract across market/platform; request observation distinguishes network behavior from UI label. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-042","Catalog rejects missing or unsupported market header","US-004","US-004 AC1, AC7; PRD §§6.4, 7.3, 8; NF-CAT-001.","Shared","R-MARKET / P0 — unsupported market input could select incorrect locale or pricing.","Fresh valid standard_user JWT and stable catalog endpoint; approved fixture confirms ZZ is unsupported.","GET /api/pizzas; X-Language: en; rows: omit X-Country-Code; set X-Country-Code: ZZ.","1. Request catalog with a valid JWT and missing country header.
+2. Request catalog with a valid JWT and unsupported country header.","1. Status 400 Bad Request.
+2. Status 400 Bad Request.","Not run","Discard the isolated client/API session and restore the disposable test fixture after assertions.","Related in-scope catalog/market contract; do not infer an exact error string. API validation does not prove the UI error state.","","Confirmed requirement","1. PRD §7.3; NF-CAT-001 [Sprint 1 approved story / PRD baseline]
+2. PRD §7.3; US-004 AC1 [Sprint 1 approved story / PRD baseline]","API / Contract","","API","Negative / contract","Ready","","TBD","Proposed new","Contract-level input validation avoids unnecessary UI journeys; requires approved isolated API target and token fixture. Feasibility TBD until approved isolated build and runner confirmed."
+"TC-043","Another JWT sid cannot delete a cart item owned by the first session","US-004","US-004 BR: JWT sid isolation; PRD §6.7.1.","Shared","R-SESSION / P0 — another login could mutate an isolated cart.","Two independent successful standard_user sessions; A and B start with disposable carts; seed a known item only in A and obtain its actual item_id from approved fixture.","Two distinct JWTs for standard_user; US market; A-owned item_id; B has no item with that ID.","1. GET /api/cart with A token and US header to verify the item in A.
+2. DELETE /api/cart/items/{item_id} using B token and A's actual item ID.
+3. GET /api/cart with A token and US header.
+4. GET /api/cart with B token and US header.","1. A contains the seeded item.
+2. Status 404, because the item does not exist in B's session.
+3. A's original item remains unchanged.
+4. B still has no A-owned item.","Not run","Remove the seeded item using session A's approved cleanup fixture, then discard both isolated sessions.","Use distinct disposable sessions and verified item identity; this checks unauthorized mutation rather than repeating TC-020's read isolation.","","Confirmed requirement","1. PRD §6.7.1 [Sprint 1 approved story / PRD baseline]
+2. PRD §6.7.1; US-004 BR [Sprint 1 approved story / PRD baseline]
+3. US-004 BR; PRD §6.7.1 [Sprint 1 approved story / PRD baseline]
+4. US-004 BR; PRD §6.7.1 [Sprint 1 approved story / PRD baseline]","API / Contract","","API","Security / misuse","Ready","","TBD","Proposed new","Direct API access checks session-scoped mutation; requires isolated disposable seeded cart and real fixture-generated item ID. Feasibility TBD until approved isolated build and runner confirmed."
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""

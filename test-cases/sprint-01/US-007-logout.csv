@@ -1,0 +1,34 @@
+﻿,Requirement / Ticket ID:,US-007,,Execution Date:,,,Build / App Version:,,,,,,,,,,,,,,,,,
+,Created By:,,,Executed By:,,,Environment:,,,,,,,,,,,,,,,,,
+,,,,,,,Execution Configuration:,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,
+"Test 
+Case 
+ID",Title,"User Story/
+Ticket Link","Requirement/
+Business Rule",Platform,Risk/Priority,Preconditions,Test Data,Test Steps,"Expected 
+Result","Execution 
+Status","Cleanup/
+Reset",Comments,"Defect ID/
+Link",Classification,"Expected 
+Result 
+Source","Automation 
+Target","Automated 
+Test Reference",Interface,Category,Design Status,Evidence Reference,Feasible Automation Target,Automation Decision,Automation Rationale / Limitations
+TC-028,Mobile logout clears local order-session state,US-007,US-007 AC1–AC2; PRD §6.2.,Mobile,R-SESSION / P0 — local state must not remain visible after logout.,Authenticated Mobile state with a nonempty synthetic cart and last order.,standard_user; market US; one synthetic cart item and last order.,"1. Activate Mobile logout.
+2. Inspect Mobile client state.","1. Login flow is shown.
+2. Token, cart, and last-order state are cleared.",Not run,"After the assertions, discard the isolated client state and restore the test fixture to its baseline.","A synthetic last order is required; do not use a real customer order.
+Record Android and iOS attempts separately.",,Confirmed requirement,"1. US-007 AC2; PRD §6.2 [Sprint 1 approved story / PRD baseline]
+2. US-007 AC1; PRD §6.2 [Sprint 1 approved story / PRD baseline]",Mobile UI / Appium,,UI,State transition,Ready,,TBD,Proposed new,"Native session state clearing and visible redirect; last-order/cart fixture and state observation required. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+TC-029,Web manual logout clears the specified browser state,US-007,US-007 AC3; decision RF-016.,Web,R-SESSION / P0 — retained client data after logout can expose a prior session.,"Authenticated Web client with synthetic country, cart, profile, and last order stored.","standard_user; market US; one synthetic cart item, profile, and last order.","1. Activate manual Web logout.
+2. Inspect browser-stored client state.","1. Login is shown.
+2. Auth, country, cart, profile, and last order are cleared.",Not run,"After the assertions, discard the isolated client state and restore the test fixture to its baseline.","Inspect only the named client-state categories, not unrelated browser storage.",,Confirmed requirement,"1. US-007 AC3; RF-016 [Sprint 1 approved story / PRD baseline]
+2. US-007 AC3; RF-016 [Sprint 1 approved story / PRD baseline]",Web UI / Playwright,,UI,Security / state transition,Ready,,TBD,Proposed new,"Browser storage and redirect require Web state verification; named populated fixtures required. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+TC-030,Logout remains client-side while token is unexpired,US-007,US-007 AC4; decision RF-017.,Mobile,R-SESSION / P1 — distinguish local logout from server revocation.,Mobile authenticated with a fresh valid JWT; approved request observation and synthetic token fixture available; token remains unexpired throughout.,standard_user / pizza123; the same pre-logout JWT used only for the post-logout protected request.,"1. Log out of Mobile.
+2. Inspect the logout request sequence through an approved observation method.
+3. Call GET /api/auth/profile with the same pre-logout JWT.","1. Mobile returns to login and its local token, cart and last-order state are cleared.
+2. No POST /api/session/reset call occurs as part of manual logout.
+3. The unexpired original JWT still authorizes the profile request (200).",Not run,"After the assertions, discard the isolated client state and restore the test fixture to its baseline.","The token is a synthetic test token; the case does not call a session-reset endpoint.
+Record Android and iOS attempts separately.",,Confirmed requirement,"1. US-007 AC1–AC2 [Sprint 1 approved story / PRD baseline]
+2. US-007 AC4; RF-017 [Sprint 1 approved story / PRD baseline]
+3. US-007 AC4; RF-017; PRD §8 [Sprint 1 approved story / PRD baseline]",Mobile UI / Appium,,Other,Integration / security,Ready,,TBD,Proposed new,"Native logout plus original-token API call and request observation establish client-only boundary; unexpired token fixture required. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."

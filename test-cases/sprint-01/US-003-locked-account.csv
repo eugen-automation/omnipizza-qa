@@ -1,0 +1,53 @@
+﻿"","Requirement / Ticket ID:","US-003","","Execution Date:","","","Build / App Version:","","","","","","","","","","","","","","","","",""
+"","Created By:","","","Executed By:","","","Environment:","","","","","","","","","","","","","","","","",""
+"","","","","","","","Execution Configuration:","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"Test 
+Case 
+ID","Title","User Story/
+Ticket Link","Requirement/
+Business Rule","Platform","Risk/Priority","Preconditions","Test Data","Test Steps","Expected 
+Result","Execution 
+Status","Cleanup/
+Reset","Comments","Defect ID/
+Link","Classification","Expected 
+Result 
+Source","Automation 
+Target","Automated 
+Test Reference","Interface","Category","Design Status","Evidence Reference","Feasible Automation Target","Automation Decision","Automation Rationale / Limitations"
+"TC-012","Locked persona cannot obtain a login token","US-003","US-003 AC1; BR locked outcome; PRD §§5, 6.1, 10.1 NF-AUTH-003.","Shared","R-AUTH / P0 — locked identity must not authenticate.","Fresh authentication request.","locked_out_user / pizza123.","1. Submit POST /api/auth/login with the locked persona.
+2. Inspect the error body.","1. Status 403 Forbidden.
+2. Structured HTTP error contains error, status_code, and timestamp.","Not run","Discard the isolated API request context and any test token.","No lockout duration is asserted.","","Confirmed requirement","1. US-003 AC1; NF-AUTH-003 [Sprint 1 approved story / PRD baseline]
+2. US-003 BR; PRD §9 [Sprint 1 approved story / PRD baseline]","API / Contract","","API","Security / negative","Ready","","TBD","Proposed new","Locked persona status and error contract at API layer; TC-013 checks visible behavior. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-013","Locked attempt stays unauthenticated with a distinct message","US-003","US-003 AC2–AC4; PRD §10.1 NF-AUTH-003; decisions RF-006–RF-007.","Web & Mobile","R-AUTH / P0 — a rejected locked user must not appear authenticated.","Fresh signed-out client state.","locked_out_user / pizza123; market US.","1. Select US and submit the locked credentials.
+2. Inspect the error.
+3. Inspect client auth state.","1. Login remains visible.
+2. Account locked is visible.
+3. No token from this attempt is stored; the client remains unauthenticated.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","No previous session is present in this fresh-attempt case.
+Record Android and iOS attempts separately; Web also requires a separate attempt.","","Confirmed requirement","1. US-003 AC2 [Sprint 1 approved story / PRD baseline]
+2. US-003 AC3; RF-006 [Sprint 1 approved story / PRD baseline]
+3. US-003 AC4; RF-007 [Sprint 1 approved story / PRD baseline]","TBD","","UI","Security / UI state","Ready","","TBD","Proposed new","Preferred Web UI / Playwright and Mobile UI / Maestro or Appium; select independently by platform and observation need. UI denial, message and absent client token require UI/state observation. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""

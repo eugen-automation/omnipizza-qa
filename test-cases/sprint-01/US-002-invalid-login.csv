@@ -1,0 +1,67 @@
+﻿"","Requirement / Ticket ID:","US-002","","Execution Date:","","","Build / App Version:","","","","","","","","","","","","","","","","",""
+"","Created By:","","","Executed By:","","","Environment:","","","","","","","","","","","","","","","","",""
+"","","","","","","","Execution Configuration:","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"Test 
+Case 
+ID","Title","User Story/
+Ticket Link","Requirement/
+Business Rule","Platform","Risk/Priority","Preconditions","Test Data","Test Steps","Expected 
+Result","Execution 
+Status","Cleanup/
+Reset","Comments","Defect ID/
+Link","Classification","Expected 
+Result 
+Source","Automation 
+Target","Automated 
+Test Reference","Interface","Category","Design Status","Evidence Reference","Feasible Automation Target","Automation Decision","Automation Rationale / Limitations"
+"TC-006","Known user with wrong password receives 401","US-002","US-002 AC1, AC3; PRD §§6.1, 10.1 NF-AUTH-001.","Shared","R-AUTH / P0 — invalid credentials must not authenticate.","Fresh authentication request.","standard_user / wrong123 (not the PRD password).","1. Submit POST /api/auth/login with the wrong password.
+2. Inspect the error body.","1. Status 401 Unauthorized.
+2. Structured HTTP error contains error, status_code, and timestamp.","Not run","Discard the isolated API request context and any test token.","No exact API error text is specified.","","Confirmed requirement","1. US-002 AC1; NF-AUTH-001 [Sprint 1 approved story / PRD baseline]
+2. US-002 BR; PRD §9 [Sprint 1 approved story / PRD baseline]","API / Contract","","API","Negative / security","Ready","","TBD","Proposed new","API invalid-credential rejection and error shape independently of UI. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-007","Unknown user receives 401","US-002","US-002 AC2; PRD §§6.1, 10.1 NF-AUTH-002.","Shared","R-AUTH / P0 — unknown identity must not authenticate.","Fresh authentication request.","absent_user / pizza123; absent_user is not in the PRD persona list.","1. Submit POST /api/auth/login with the unknown username.
+2. Inspect the error body.","1. Status 401 Unauthorized.
+2. Structured HTTP error contains error, status_code, and timestamp.","Not run","Discard the isolated API request context and any test token.","Confirm fixture isolation so this username is not added to the test-user list.","","Confirmed requirement","1. US-002 AC2; NF-AUTH-002 [Sprint 1 approved story / PRD baseline]
+2. US-002 BR; PRD §9 [Sprint 1 approved story / PRD baseline]","API / Contract","","API","Negative / security","Ready","","TBD","Proposed new","API unknown-user rejection and error shape independently of UI. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-008","Rejected credentials stay on login with the approved message","US-002","US-002 AC3–AC4; PRD §10.1 NF-AUTH-001/002; decisions RF-004.","Web & Mobile","R-AUTH / P0 — false signed-in state or unclear error blocks recovery.","Fresh signed-out client for each credential pair; US selected before each submission; approved client auth-state observation available.","Market US; standard_user / wrong123; absent_user / pizza123 (confirm absent).","1. Submit each credential pair separately with US selected.
+2. Inspect the visible form error after each attempt.
+3. Inspect client auth state after each attempt.","1. Login remains visible for each rejection.
+2. Invalid username or password is visible near the relevant control or as a form banner.
+3. No token is persisted and the client remains unauthenticated.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","Use a fresh signed-out state for each row.
+Record Android and iOS attempts separately; Web also requires a separate attempt.","","Confirmed requirement","1. US-002 AC3 [Sprint 1 approved story / PRD baseline]
+2. US-002 AC4; PRD §10.2 [Sprint 1 approved story / PRD baseline]
+3. US-002 AC3 [Sprint 1 approved story / PRD baseline]","TBD","","UI","Negative / UI state","Ready","","TBD","Proposed new","Preferred Web UI / Playwright and Mobile UI / Maestro or Appium; select independently by platform and observation need. Required UI error and no-token state add failure detection beyond API checks; requires client auth-state observation. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-009","Username just outside and at 3–50 limits","US-002","US-002 AC2, AC5; BR username length; PRD §7.1; decision RF-005.","Shared","R-VALIDATION / P1 — malformed login input can bypass or overreject validation.","Fresh authentication request for each row.","ab (2), abc (3), a repeated 50 times, a repeated 51 times; password pizza123. The in-range usernames are absent from the PRD persona list.","1. Submit each of the four username values to POST /api/auth/login.","1. Length 2 and 51 receive 400; lengths 3 and 50 receive 401 as unknown usernames, not a length-validation 400.","Not run","Discard the isolated API request context and any test token.","In-range examples must remain absent from the deterministic user list.","","Confirmed requirement","1. US-002 AC2, AC5; RF-005 [Sprint 1 approved story / PRD baseline]","API / Contract","","API","Boundary","Ready","","TBD","Proposed new","Parameterize username length at API layer; no repetitive browser limits. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-010","Password just outside and at 6–100 limits","US-002","US-002 AC1, AC5; BR password length; PRD §7.1; decision RF-005.","Shared","R-VALIDATION / P1 — malformed passwords can bypass or overreject validation.","Fresh authentication request for each row.","Username standard_user; passwords a repeated 5, 6, 100, and 101 times. None is the PRD password.","1. Submit each of the four password values to POST /api/auth/login.","1. Length 5 and 101 receive 400; lengths 6 and 100 receive 401 as wrong passwords, not a length-validation 400.","Not run","Discard the isolated API request context and any test token.","None for these defined length classes.","","Confirmed requirement","1. US-002 AC1, AC5; RF-005 [Sprint 1 approved story / PRD baseline]","API / Contract","","API","Boundary","Ready","","TBD","Proposed new","Parameterize password length at API layer; no repetitive browser limits. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-011","Out-of-range login field shows field-level error","US-002","US-002 AC5; PRD §7.1; decision RF-005.","Web & Mobile","R-VALIDATION / P1 — users cannot correct malformed input without a visible cue.","Fresh signed-out login screen for each row; select US.","Market US; username ab (2) and 'a' repeated 51 times with pizza123; separately standard_user with 'a' repeated 5 and 101 times.","1. Enter and attempt to submit each invalid-length data row separately.
+2. Inspect the offending field's visible validation feedback.","1. Login remains visible for every out-of-range row.
+2. The offending field shows a field-level validation error and invalid visual state.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","The story does not prescribe exact validation wording.
+Record Android and iOS attempts separately; Web also requires a separate attempt.","","Confirmed requirement","1. US-002 AC5 [Sprint 1 approved story / PRD baseline]
+2. US-002 AC5; RF-005; PRD §10.2 [Sprint 1 approved story / PRD baseline]","TBD","","UI","Boundary / UI state","Ready","","TBD","Proposed new","Preferred Web UI / Playwright and Mobile UI / Maestro or Appium; select independently by platform and observation need. Field-level presentation and invalid-state feedback require UI/component checks; API boundaries are TC-009/010. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-041","Recover from rejected credentials without client restart","US-002","US-002 AC3–AC4; US-003 AC2–AC3; US-001 AC3; PRD §10.2.","Web & Mobile","R-AUTH / P1 — rejection must permit correction without restarting the client.","Fresh signed-out client per data row; select US; synthetic standard_user available.","Rejected rows: standard_user / wrong123; absent_user / pizza123; locked_out_user / pizza123. Recovery: standard_user / pizza123.","1. Select US and submit the rejected credential pair.
+2. Correct credentials to standard_user / pizza123 and submit without restarting the page or app.
+3. Inspect the destination and auth state.","1. Login remains visible and displays Invalid username or password for the first two rows, Account locked for the third.
+2. The retry is possible without full client restart and succeeds.
+3. Authenticated catalog is visible.","Not run","Discard the isolated client/API session and restore the disposable test fixture after assertions.","Run each row on Web, Android and iOS independently. No recovery time limit or automatic error-clearing rule is specified.
+Record Android and iOS attempts separately; Web also requires a separate attempt.","","Confirmed requirement","1. US-002 AC3–AC4; US-003 AC2–AC3 [Sprint 1 approved story / PRD baseline]
+2. PRD §10.2; US-001 AC1 [Sprint 1 approved story / PRD baseline]
+3. US-001 AC3 [Sprint 1 approved story / PRD baseline]","TBD","","UI","Recovery","Ready","","TBD","Proposed new","Preferred Web UI / Playwright and Mobile UI / Maestro or Appium. User-visible retry and recovery are distinct from API rejection; confirm login/error locators and isolated target. Feasibility TBD until approved isolated build and runner confirmed."
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""

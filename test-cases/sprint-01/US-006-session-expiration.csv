@@ -1,0 +1,73 @@
+﻿"","Requirement / Ticket ID:","US-006","","Execution Date:","","","Build / App Version:","","","","","","","","","","","","","","","","",""
+"","Created By:","","","Executed By:","","","Environment:","","","","","","","","","","","","","","","","",""
+"","","","","","","","Execution Configuration:","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"Test 
+Case 
+ID","Title","User Story/
+Ticket Link","Requirement/
+Business Rule","Platform","Risk/Priority","Preconditions","Test Data","Test Steps","Expected 
+Result","Execution 
+Status","Cleanup/
+Reset","Comments","Defect ID/
+Link","Classification","Expected 
+Result 
+Source","Automation 
+Target","Automated 
+Test Reference","Interface","Category","Design Status","Evidence Reference","Feasible Automation Target","Automation Decision","Automation Rationale / Limitations"
+"TC-023","Default JWT expires at its 30-minute claim","US-006","US-006 AC1; PRD §6.1; decision RF-013.","Shared","R-SESSION / P0 — expiry governs protected access.","Default backend configuration; controllable synthetic clock or issued token with known issuance time; protected endpoint available.","Fresh standard_user JWT; times just before, at, and just after its exp claim.","1. Record issuance time through an approved default-configuration fixture and inspect exp on the issued JWT.
+2. At a supported time just before exp, call GET /api/auth/profile.
+3. Repeat at exp using that token.
+4. Repeat just after exp.","1. Expiry is 30 minutes after issuance.
+2. Status 200; profile is available.
+3. Status 401 Unauthorized.
+4. Status 401 Unauthorized.","Not run","Restore the test clock and discard the test token and session.","A controllable clock or issued-token fixture is needed to observe the exact boundary without waiting; no such setup is supplied.
+Design oracle is sourced; the required observation/setup is unresolved, so execution readiness is open.","","Confirmed requirement","1. US-006 AC1; RF-013 [Sprint 1 approved story / PRD baseline]
+2. US-006 AC1; PRD §8 [Sprint 1 approved story / PRD baseline]
+3. US-006 AC1–AC2; RF-013 [Sprint 1 approved story / PRD baseline]
+4. US-006 AC1–AC2; RF-013 [Sprint 1 approved story / PRD baseline]","API / Contract","","API","Security / boundary","Draft","","TBD","Deferred","Server expiry and protected API contract; precise controllable clock/token fixture missing. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-024","Protected Sprint 1 read endpoints reject invalid or absent authorization","US-006","US-006 AC2; BR protected endpoints; PRD §§8, 10.1 NF-AUTH-004.","Shared","R-SESSION / P0 — unauthorized access must be rejected.","Isolated approved API build; read endpoints available. Use a valid US header for catalog/cart to isolate auth validation.","GET /api/auth/profile, GET /api/pizzas (X-Country-Code: US), GET /api/cart (X-Country-Code: US), GET /api/session; each with Authorization: Bearer not-a-jwt and with Authorization omitted.","1. Call each listed endpoint independently with an invalid token and all other required headers.
+2. Call each endpoint independently with Authorization omitted and all other required headers.","1. Each endpoint returns 401 Unauthorized.
+2. Each endpoint returns 401 Unauthorized.","Not run","Discard the isolated API request context and any test token.","No exact response message is asserted.","","Confirmed requirement","1. US-006 AC2; NF-AUTH-004; PRD §8 [Sprint 1 approved story / PRD baseline]
+2. US-006 BR; PRD §§8, 13.5 [Sprint 1 approved story / PRD baseline]","API / Contract","","API","Security / negative","Ready","","TBD","Proposed new","Parameterized protected API reads with valid non-auth headers; no UI needed. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-025","Web clears auth and redirects after protected API 401","US-006","US-006 AC2–AC3; PRD §§6.2, 9, 10.1 NF-AUTH-004.","Web","R-SESSION / P0 — invalid sessions must not remain active in the Web client.","Web client authenticated, then configured with a synthetic invalid or expired token through an approved fixture.","standard_user client state; invalid token not-a-jwt.","1. Trigger the approved protected API request using the invalid token.
+2. Observe the client destination after the 401.
+3. Inspect stored auth state.","1. The protected request returns 401 Unauthorized.
+2. Web redirects to login.
+3. Stored auth state is cleared.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","The approved protected action and token fixture must be selected for execution.","","Confirmed requirement","1. US-006 AC2; PRD §8 [Sprint 1 approved story / PRD baseline]
+2. US-006 AC3; PRD §6.2 [Sprint 1 approved story / PRD baseline]
+3. US-006 AC3; PRD §9 [Sprint 1 approved story / PRD baseline]","Web UI / Playwright","","Other","Security / integration","Ready","","TBD","Proposed new","Web API-response handling and client state differ from API status checks; controlled invalid-token fixture needed. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-026","Web waits for an API 401 rather than a local expiry timer","US-006","US-006 AC5; decision RF-014.","Web","R-SESSION / P1 — an unexpected client timer can interrupt a journey.","Authenticated Web client with a synthetic token whose expiry can be advanced by an approved clock fixture; no API request during the observation.","standard_user JWT; clock just before and just after its expiry claim.","1. Advance the client clock past token expiry without an API request.
+2. Trigger a protected request that returns 401.","1. No logout-and-redirect transition occurs solely from the local time change.
+2. Web clears auth and returns to login.","Not run","Restore the test clock and discard the test token and session.","Clock control and a no-request observation mechanism are not supplied; do not infer this from a timed wait alone.
+Design oracle is sourced; the required observation/setup is unresolved, so execution readiness is open.","","Confirmed requirement","1. US-006 AC5; RF-014 [Sprint 1 approved story / PRD baseline]
+2. US-006 AC3, AC5 [Sprint 1 approved story / PRD baseline]","Web UI / Playwright","","UI","Boundary / state transition","Draft","","TBD","Deferred","Browser clock and network-observation integration; controlled time and no-request evidence missing. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-027","Android and iOS clear expired session after protected API 401","US-006","US-006 AC2, AC4; PRD §9; decision RF-015.","Mobile","R-SESSION / P0 — Mobile must not keep an invalid active token.","Mobile authenticated; approved fixture makes next protected request return 401.","standard_user; invalid synthetic JWT.","1. Trigger a protected request with the invalid token.
+2. Observe Mobile after the response.
+3. Inspect the message.","1. API returns 401.
+2. Login is shown and in-memory token is cleared.
+3. Session expired is visible.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","Run Android and iOS separately.
+Record Android and iOS attempts separately.","","Confirmed requirement","1. US-006 AC2 [Sprint 1 approved story / PRD baseline]
+2. US-006 AC4; RF-015 [Sprint 1 approved story / PRD baseline]
+3. US-006 AC4; RF-015 [Sprint 1 approved story / PRD baseline]","Mobile UI / Appium","","Other","Security / integration","Ready","","TBD","Proposed new","Native protected-response handling, message and cleared token add coverage beyond API rejection; requires state observation. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""

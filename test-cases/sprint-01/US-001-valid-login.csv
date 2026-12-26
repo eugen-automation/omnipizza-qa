@@ -1,0 +1,56 @@
+﻿"","Requirement / Ticket ID:","US-001","","Execution Date:","","","Build / App Version:","","","","","","","","","","","","","","","","",""
+"","Created By:","","","Executed By:","","","Environment:","","","","","","","","","","","","","","","","",""
+"","","","","","","","Execution Configuration:","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"Test 
+Case 
+ID","Title","User Story/
+Ticket Link","Requirement/
+Business Rule","Platform","Risk/Priority","Preconditions","Test Data","Test Steps","Expected 
+Result","Execution 
+Status","Cleanup/
+Reset","Comments","Defect ID/
+Link","Classification","Expected 
+Result 
+Source","Automation 
+Target","Automated 
+Test Reference","Interface","Category","Design Status","Evidence Reference","Feasible Automation Target","Automation Decision","Automation Rationale / Limitations"
+"TC-001","Normal persona receives successful login payload","US-001","US-001 AC1–AC2; BR eligible personas; PRD §§5, 6.1, 8; decision RF-001.","Shared","R-AUTH / P0 — failure blocks authenticated journeys.","Authentication API available; fresh request without an existing token.","standard_user / pizza123 (PRD §5).","1. Submit POST /api/auth/login with the synthetic credentials.
+2. Inspect the response body.","1. Status 200.
+2. access_token, token_type, username, and behavior are present; username is standard_user.","Not run","Discard the isolated API request context and any test token.","None for the stated response fields; no unlisted field value is asserted.","","Confirmed requirement","1. US-001 AC1; PRD §8 [Sprint 1 approved story / PRD baseline]
+2. US-001 AC2; PRD §6.1 [Sprint 1 approved story / PRD baseline]","API / Contract","","API","Happy path","Ready","","TBD","Proposed new","Login response contract; no UI required. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-002","Defined non-locked personas can authenticate","US-001","US-001 AC1–AC2; BR persona scope; PRD §5; decision RF-001.","Shared","R-AUTH / P1 — persona coverage prevents an unintended login exclusion.","Fresh, independent request for each persona.","problem_user, performance_glitch_user, error_user, each with pizza123 (PRD §5).","1. Submit POST /api/auth/login once for each listed persona.
+2. Inspect each response.","1. Each request returns 200.
+2. Each contains the four required fields and its requested username.","Not run","Discard the isolated API request context and any test token.","Do not assert latency or downstream persona effects in this login case.","","Confirmed requirement","1. US-001 AC1; RF-001 [Sprint 1 approved story / PRD baseline]
+2. US-001 AC2 [Sprint 1 approved story / PRD baseline]","API / Contract","","API","Business rule / partition","Ready","","TBD","Proposed new","Equivalent eligible persona partitions at API layer; retain TC-003/004 for end-to-end entry. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-003","Web login reaches authenticated catalog","US-001","US-001 AC1–AC3; PRD §3.1; decision RF-002.","Web","R-AUTH / P0 — entry to ordering is blocked if login does not transition.","Web login page in a signed-out state.","standard_user / pizza123; market US as required by US-004.","1. Select US and submit valid credentials on the signed-out login page.
+2. Inspect the client destination and auth state.","1. Login succeeds.
+2. The catalog is visible in an authenticated state.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","UI control locators are not prescribed by this case.","","Confirmed requirement","1. US-001 AC1; US-004 AC6 [Sprint 1 approved story / PRD baseline]
+2. US-001 AC3; RF-002 [Sprint 1 approved story / PRD baseline]","Web UI / Playwright","","UI","Happy path","Ready","","TBD","Proposed new","Critical Web entry path detects UI-to-auth integration failures; API contract remains in TC-001/002. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-004","Android and iOS login reach authenticated catalog","US-001","US-001 AC1–AC3; PRD §§3.2, 11.2; decision RF-002.","Mobile","R-AUTH / P0 — entry to ordering is blocked if login does not transition.","Mobile login screen in a signed-out state on each platform.","standard_user / pizza123; market US.","1. Select US and submit valid credentials on the signed-out login screen.
+2. Inspect the client destination and auth state.","1. Login succeeds.
+2. The catalog is visible in an authenticated state.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","Run and record Android and iOS separately.
+Record Android and iOS attempts separately.","","Confirmed requirement","1. US-001 AC1; US-004 AC6 [Sprint 1 approved story / PRD baseline]
+2. US-001 AC3; RF-002 [Sprint 1 approved story / PRD baseline]","Mobile UI / Maestro","","UI","Happy path","Ready","","TBD","Proposed new","Critical native entry path; use Maestro for visible journey if IDs available, Appium where state assertions require it. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-005","Valid JWT retrieves current-user profile","US-001","US-001 AC4; PRD §§6.1, 8; decision RF-003.","Shared","R-AUTH / P1 — authenticated identity metadata could be unavailable.","Obtain a fresh valid standard_user JWT via POST /api/auth/login in this case's own setup; profile endpoint available.","standard_user / pizza123.","1. Send GET /api/auth/profile with the JWT.","1. Status 200 and current-user profile metadata returned.","Not run","Discard the isolated API request context and any test token.","Profile fetch is separate from login completion. Individual profile field names are unspecified.","","Confirmed requirement","1. US-001 AC4; PRD §§6.1, 8 [Sprint 1 approved story / PRD baseline]","API / Contract","","API","Business rule / contract","Ready","","TBD","Proposed new","Separate protected profile contract; no browser or profile UI needed. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""

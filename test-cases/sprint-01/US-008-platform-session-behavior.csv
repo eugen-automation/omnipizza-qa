@@ -1,0 +1,95 @@
+﻿"","Requirement / Ticket ID:","US-008","","Execution Date:","","","Build / App Version:","","","","","","","","","","","","","","","","",""
+"","Created By:","","","Executed By:","","","Environment:","","","","","","","","","","","","","","","","",""
+"","","","","","","","Execution Configuration:","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"Test 
+Case 
+ID","Title","User Story/
+Ticket Link","Requirement/
+Business Rule","Platform","Risk/Priority","Preconditions","Test Data","Test Steps","Expected 
+Result","Execution 
+Status","Cleanup/
+Reset","Comments","Defect ID/
+Link","Classification","Expected 
+Result 
+Source","Automation 
+Target","Automated 
+Test Reference","Interface","Category","Design Status","Evidence Reference","Feasible Automation Target","Automation Decision","Automation Rationale / Limitations"
+"TC-031","Auth survives navigation and background/foreground while process lives","US-008","US-008 AC1, AC4; PRD §6.2; decision RF-018.","Mobile","R-SESSION / P1 — unintended sign-out disrupts Mobile flow.","Authenticated Mobile app; same app process retained throughout.","standard_user / pizza123; market US.","1. Navigate from catalog to another available screen and back.
+2. Background then foreground the same running app process.","1. Authenticated state remains in memory.
+2. Authenticated state remains in memory.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","The process must be observed as alive during both transitions.
+Record Android and iOS attempts separately.","","Confirmed requirement","1. US-008 AC4; RF-018 [Sprint 1 approved story / PRD baseline]
+2. US-008 AC4; RF-018 [Sprint 1 approved story / PRD baseline]","Mobile UI / Appium","","UI","Lifecycle","Ready","","TBD","Proposed new","Native lifecycle/session continuity; verify process remains alive and observable authenticated state. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-032","Mobile auth is not restored after process relaunch","US-008","US-008 AC1, AC4; PRD §6.2; decision RF-018.","Mobile","R-SESSION / P1 — stale auth must not be assumed persistent on Mobile.","Authenticated Mobile app; approved method to terminate and relaunch the app process without changing server data.","standard_user / pizza123; market US.","1. Terminate the app process, then relaunch without a deep link.","1. No previous auth token is restored; login flow is shown.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","This is process termination, not a background/foreground transition.
+Record Android and iOS attempts separately.","","Confirmed requirement","1. US-008 AC1, AC4; RF-018 [Sprint 1 approved story / PRD baseline]","Mobile UI / Appium","","UI","Lifecycle / security","Ready","","TBD","Proposed new","Native lifecycle test with controlled process termination/relaunch; verify no token restoration. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-033","Valid injected token enters its Mobile target screen","US-008","US-008 AC2, AC5; PRD §11.2; decision RF-019.","Mobile","R-DEEPLINK / P1 — atomic entry may fail or show login despite valid auth.","Signed-out Mobile app; fresh valid synthetic JWT; target screen named in the PRD deep-link baseline.","standard_user JWT; omnipizza://checkout?market=US&accessToken=<synthetic JWT>.","1. Open the deep link with the valid synthetic token.
+2. Observe the validation and navigation sequence.","1. GET /api/auth/profile accepts the injected token before it becomes active.
+2. Checkout opens under the accepted token without requiring login.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","The token must be a current synthetic token for the selected market.
+Record Android and iOS attempts separately.","","Confirmed requirement","1. US-008 AC5; RF-019 [Sprint 1 approved story / PRD baseline]
+2. US-008 AC2, AC5; PRD §11.2 [Sprint 1 approved story / PRD baseline]","Mobile UI / Appium","","Other","Happy path / integration","Ready","","TBD","Proposed new","Native critical deep-link entry and API profile validation; requires request/identity observer. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-034","Invalid deep-link token cannot enter target screen","US-008","US-008 AC5; decision RF-019; US-006 AC4.","Mobile","R-DEEPLINK / P0 — invalid injected auth must not grant entry.","Signed-out Mobile app.","omnipizza://checkout?market=US&accessToken=not-a-jwt.","1. Open the deep link with the invalid token.
+2. Observe the Mobile client.
+3. Inspect the visible message.","1. Validation through GET /api/auth/profile returns 401.
+2. In-memory auth is cleared; login is shown; checkout target is not opened.
+3. Session expired is shown.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","No pre-existing Mobile token in this case.
+Record Android and iOS attempts separately.","","Confirmed requirement","1. US-008 AC5; US-006 AC2 [Sprint 1 approved story / PRD baseline]
+2. US-008 AC5; RF-019 [Sprint 1 approved story / PRD baseline]
+3. US-008 AC5; RF-019 [Sprint 1 approved story / PRD baseline]","Mobile UI / Appium","","Other","Security / negative","Ready","","TBD","Proposed new","Native rejection, message and no target navigation; requires filtered profile-result and token observation. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-035","Existing Mobile identity changes only after valid injected token","US-008","US-008 AC5; decision RF-019; PRD §11.3 existing-token path.","Mobile","R-DEEPLINK / P0 — token precedence can mix user sessions.","Mobile authenticated as standard_user; a second valid synthetic persona token available.","Existing standard_user JWT; injected problem_user JWT; target omnipizza://checkout.","1. Open the target deep link with the second valid token while observing the state transition and profile request.
+2. Inspect the active Mobile auth identity after profile acceptance.
+3. Observe navigation.","1. The injected token is not made active before GET /api/auth/profile accepts it.
+2. The injected token replaces the prior token after acceptance.
+3. The target screen opens under the accepted injected identity.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","Use two synthetic persona tokens; do not assert cart behavior in this identity-precedence case.
+Requires approved ordering/state observation; final identity alone does not prove validation preceded replacement.
+Record Android and iOS attempts separately.
+Design oracle is sourced; the required observation/setup is unresolved, so execution readiness is open.","","Confirmed requirement","1. US-008 AC5; RF-019 [Sprint 1 approved story / PRD baseline]
+2. US-008 AC5; RF-019 [Sprint 1 approved story / PRD baseline]
+3. US-008 AC5; RF-019 [Sprint 1 approved story / PRD baseline]","Mobile UI / Appium","","Other","Security / precedence","Draft","","TBD","Deferred","Native identity precedence and validation ordering; final state alone cannot prove sequence; needs controlled event observation. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-036","resetSession=true clears old state before token injection","US-008","US-008 AC3, AC6; decision RF-020.","Mobile","R-DEEPLINK / P0 — stale auth or cart could survive reset.","Mobile authenticated with nonempty synthetic cart and last order; second valid token available.","Existing standard_user state; injected problem_user JWT; omnipizza://checkout?resetSession=true&market=US&accessToken=<synthetic JWT>.","1. Open the deep link.
+2. Inspect the resulting auth state.","1. Old in-memory token, cart, and last-order state are cleared before token injection.
+2. Valid injected token becomes the active token after profile validation.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","Inspect only local state; checkout's optional cart hydration is outside this case.
+Record Android and iOS attempts separately.
+Design oracle is sourced; the required observation/setup is unresolved, so execution readiness is open.","","Confirmed requirement","1. US-008 AC6; RF-020 [Sprint 1 approved story / PRD baseline]
+2. US-008 AC5–AC6; RF-019–RF-020 [Sprint 1 approved story / PRD baseline]","Mobile UI / Appium","","Other","Security / reset","Draft","","TBD","Deferred","Native reset ordering and valid replacement; needs populated state and filtered sequence observation. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-037","Reset without token stays on login with selected market","US-008","US-008 AC6; decision RF-020.","Mobile","R-DEEPLINK / P1 — reset should not leave a signed-in screen without auth.","Mobile authenticated in US with distinct nonempty synthetic local cart and last-order state.","Existing standard_user JWT, one known cart item and last order; omnipizza://checkout?resetSession=true&market=MX (no accessToken).","1. Open the deep link.
+2. Observe entry state.","1. In-memory token, cart, and last order are cleared.
+2. Mobile remains on login with MX selected; checkout is not entered.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","The existing last-order value must be synthetic if it is inspected.
+Record Android and iOS attempts separately.","","Confirmed requirement","1. US-008 AC6; RF-020 [Sprint 1 approved story / PRD baseline]
+2. US-008 AC6; RF-020 [Sprint 1 approved story / PRD baseline]","Mobile UI / Appium","","UI","Edge / reset","Ready","","TBD","Proposed new","Native reset without injection, selected market and denied target entry; needs initial populated state. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-038","Deep-link market change clears local and current-session backend carts","US-008","US-008 AC6; US-004 AC8; decision RF-020.","Mobile","R-MARKET / P0 — old-market cart could reappear after deep-link entry.","Authenticated Mobile session in US; known synthetic item in local and backend cart for that JWT sid.","Same valid JWT; omnipizza://checkout?market=MX&accessToken=<same synthetic JWT>.","1. Open the deep link with the changed market.
+2. Inspect the same session's backend cart.","1. Resulting session market is MX; local cart is cleared.
+2. Pre-change item is absent.","Not run","After the cart assertions, remove the seeded cart items from the test sessions and discard their session state.","Distinct market and same sid are deliberate to isolate the clearing rule.
+Record Android and iOS attempts separately.","","Confirmed requirement","1. US-008 AC6; RF-020 [Sprint 1 approved story / PRD baseline]
+2. US-008 AC6; US-004 AC8 [Sprint 1 approved story / PRD baseline]","Mobile UI / Appium","","Other","Integration / state transition","Ready","","TBD","Proposed new","Native deep-link market change plus backend cart query; distinguish local and server state. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-039","Rejected deep-link token does not retain prior Mobile auth","US-008","US-008 AC5; decision RF-019; US-006 AC4.","Mobile","R-DEEPLINK / P0 — identity fallback after invalid injection could leave an unexpected authenticated state.","Mobile already authenticated as standard_user.","Existing standard_user JWT; omnipizza://checkout?market=US&accessToken=not-a-jwt.","1. Open the deep link with the invalid injected token.
+2. Inspect Mobile state and navigation.
+3. Inspect the visible message.","1. GET /api/auth/profile rejects it with 401.
+2. In-memory auth is cleared; login is shown; checkout target is not opened.
+3. Session expired is shown.","Not run","After the assertions, discard the isolated client state and restore the test fixture to its baseline.","This intentionally differs from the no-prior-session case TC-034.
+Record Android and iOS attempts separately.","","Confirmed requirement","1. US-008 AC5 [Sprint 1 approved story / PRD baseline]
+2. US-008 AC5; RF-019 [Sprint 1 approved story / PRD baseline]
+3. US-008 AC5; RF-019 [Sprint 1 approved story / PRD baseline]","Mobile UI / Appium","","Other","Security / negative","Ready","","TBD","Proposed new","Native prior-session invalid injection; proves no unexpected fallback to prior auth identity. Feasibility TBD until approved isolated build, configured tool/runner and required observation contracts are confirmed; no existing automation evidence."
+"TC-044","Reset with invalid injected token remains signed out","US-008","US-008 AC5–AC6; RF-019–RF-020; US-006 AC4.","Mobile","R-DEEPLINK / P0 — reset plus rejected injection must not reopen a prior session.","Mobile signed in with populated local cart and last order; approved request/state sequence observation available.","Existing standard_user JWT, distinct synthetic cart and last order; omnipizza://checkout?resetSession=true&market=US&accessToken=not-a-jwt.","1. Open the reset deep link with invalid injected token; observe reset and profile validation.
+2. Inspect client auth/cart/last-order state after rejection.
+3. Observe destination and message.","1. Old local token, cart and last order clear before profile validation; GET /api/auth/profile returns 401 for injected token.
+2. Local token, cart and last order remain cleared.
+3. Login is shown with Session expired; checkout target is not opened.","Not run","Discard the isolated client/API session and restore the disposable test fixture after assertions.","Run separately on Android and iOS. Distinct from TC-034/039 (no reset) and TC-036/037 (valid or absent injection).
+Record Android and iOS attempts separately.","","Confirmed requirement","1. US-008 AC5–AC6; RF-019–RF-020 [Sprint 1 approved story / PRD baseline]
+2. US-008 AC5–AC6; RF-019–RF-020 [Sprint 1 approved story / PRD baseline]
+3. US-008 AC5; US-006 AC4; RF-019 [Sprint 1 approved story / PRD baseline]","Mobile UI / Appium","","Other","Security / reset transition","Draft","","TBD","Deferred","Hybrid native plus API/state observation tests the reset-before-validation ordering and denial; needs approved token/cart/last-order fixture and event observation."
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
+"","","","","","","","","","","","","","","","","","","","","","","","",""
