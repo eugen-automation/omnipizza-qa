@@ -1,0 +1,182 @@
+﻿{
+    "schema":  1,
+    "revision":  3,
+    "project":  "OmniPizza",
+    "ticket":  "US-001",
+    "version":  "720b2940f2961a85cc25cbd07636a69d42e25053",
+    "build":  "Observed-campaign-r3",
+    "phase":  "TESTING",
+    "artifacts":  [
+                      "test-cases/sprint-01/US-001-valid-login.csv",
+                      "test-cases/sprint-01/US-001-supplement.md",
+                      "executions/US-001-r1.csv",
+                      "evidence/US-001-live-1798552096908.json",
+                      "benchmark/runs/US-001-r2.md",
+                      "executions/US-001-r2.csv",
+                      "evidence/US-001-Maestro-r3.json",
+                      "benchmark/runs/US-001-r3.md",
+                      "executions/US-001-r3.csv"
+                  ],
+    "blockers":  [
+                     "Android owner: approved profile-response timing control",
+                     "iOS owner: isolated simulator build and profile control",
+                     "Release owner: identify Render revision and completion criteria"
+                 ],
+    "waitingForFix":  false,
+    "checks":  [
+                   {
+                       "id":  "TC-001-API-standard_user",
+                       "target":  "API",
+                       "source":  "720b294 US-001 AC1-2",
+                       "risk":  "R-AUTH",
+                       "oracle":  "TC-001-v1"
+                   },
+                   {
+                       "id":  "TC-002-API-problem_user",
+                       "target":  "API",
+                       "source":  "720b294 US-001 AC1-2",
+                       "risk":  "R-AUTH",
+                       "oracle":  "TC-002-v1"
+                   },
+                   {
+                       "id":  "TC-002-API-performance_glitch_user",
+                       "target":  "API",
+                       "source":  "720b294 US-001 AC1-2",
+                       "risk":  "R-AUTH",
+                       "oracle":  "TC-002-v1"
+                   },
+                   {
+                       "id":  "TC-002-API-error_user",
+                       "target":  "API",
+                       "source":  "720b294 US-001 AC1-2",
+                       "risk":  "R-AUTH",
+                       "oracle":  "TC-002-v1"
+                   },
+                   {
+                       "id":  "TC-003-Web-standard_user",
+                       "target":  "Web",
+                       "source":  "720b294 US-001 AC3",
+                       "risk":  "R-AUTH",
+                       "oracle":  "TC-003-v1"
+                   },
+                   {
+                       "id":  "TC-004-Android-standard_user",
+                       "target":  "Android",
+                       "source":  "720b294 US-001 AC3",
+                       "risk":  "R-AUTH",
+                       "oracle":  "TC-004-v1"
+                   },
+                   {
+                       "id":  "TC-004-iOS-standard_user",
+                       "target":  "iOS",
+                       "source":  "720b294 US-001 AC3",
+                       "risk":  "R-AUTH",
+                       "oracle":  "TC-004-v1"
+                   },
+                   {
+                       "id":  "TC-005-API-standard_user",
+                       "target":  "API",
+                       "source":  "720b294 US-001 AC4",
+                       "risk":  "R-AUTH",
+                       "oracle":  "TC-005-v1"
+                   },
+                   {
+                       "id":  "US-001-PROFILE-INDEPENDENCE-Web-standard_user",
+                       "target":  "Web",
+                       "source":  "720b294 US-001 AC4",
+                       "risk":  "R-AUTH",
+                       "oracle":  "US-001-PROFILE-INDEPENDENCE-v1"
+                   },
+                   {
+                       "id":  "US-001-PROFILE-INDEPENDENCE-Android-standard_user",
+                       "target":  "Android",
+                       "source":  "720b294 US-001 AC4",
+                       "risk":  "R-AUTH",
+                       "oracle":  "US-001-PROFILE-INDEPENDENCE-v1"
+                   },
+                   {
+                       "id":  "US-001-PROFILE-INDEPENDENCE-iOS-standard_user",
+                       "target":  "iOS",
+                       "source":  "720b294 US-001 AC4",
+                       "risk":  "R-AUTH",
+                       "oracle":  "US-001-PROFILE-INDEPENDENCE-v1"
+                   }
+               ],
+    "attempts":  [
+                     {
+                         "check":  "TC-001-API-standard_user",
+                         "build":  "Observed-campaign-r3",
+                         "oracle":  "TC-001-v1",
+                         "status":  "Pass",
+                         "evidence":  "evidence/US-001-live-1798552096908.json",
+                         "targetBuild":  "Render-observed-20261229T134816Z"
+                     },
+                     {
+                         "check":  "TC-002-API-problem_user",
+                         "build":  "Observed-campaign-r3",
+                         "oracle":  "TC-002-v1",
+                         "status":  "Pass",
+                         "evidence":  "evidence/US-001-live-1798552096908.json",
+                         "targetBuild":  "Render-observed-20261229T134816Z"
+                     },
+                     {
+                         "check":  "TC-002-API-performance_glitch_user",
+                         "build":  "Observed-campaign-r3",
+                         "oracle":  "TC-002-v1",
+                         "status":  "Pass",
+                         "evidence":  "evidence/US-001-live-1798552096908.json",
+                         "targetBuild":  "Render-observed-20261229T134816Z"
+                     },
+                     {
+                         "check":  "TC-002-API-error_user",
+                         "build":  "Observed-campaign-r3",
+                         "oracle":  "TC-002-v1",
+                         "status":  "Pass",
+                         "evidence":  "evidence/US-001-live-1798552096908.json",
+                         "targetBuild":  "Render-observed-20261229T134816Z"
+                     },
+                     {
+                         "check":  "TC-003-Web-standard_user",
+                         "build":  "Observed-campaign-r3",
+                         "oracle":  "TC-003-v1",
+                         "status":  "Pass",
+                         "evidence":  "evidence/US-001-live-1798552096908.json",
+                         "targetBuild":  "Render-observed-20261229T134816Z"
+                     },
+                     {
+                         "check":  "TC-005-API-standard_user",
+                         "build":  "Observed-campaign-r3",
+                         "oracle":  "TC-005-v1",
+                         "status":  "Pass",
+                         "evidence":  "evidence/US-001-live-1798552096908.json",
+                         "targetBuild":  "Render-observed-20261229T134816Z"
+                     },
+                     {
+                         "check":  "US-001-PROFILE-INDEPENDENCE-Web-standard_user",
+                         "build":  "Observed-campaign-r3",
+                         "oracle":  "US-001-PROFILE-INDEPENDENCE-v1",
+                         "status":  "Pass",
+                         "evidence":  "evidence/US-001-live-1798552096908.json",
+                         "targetBuild":  "Render-observed-20261229T134816Z"
+                     },
+                     {
+                         "check":  "TC-004-Android-standard_user",
+                         "build":  "Observed-campaign-r3",
+                         "oracle":  "TC-004-v1",
+                         "status":  "Pass",
+                         "evidence":  "evidence/US-001-Maestro-r3.json",
+                         "targetBuild":  "Android-1.1.8"
+                     }
+                 ],
+    "risks":  [
+                  "R-AUTH: QA must verify authenticated entry and identity across targets"
+              ],
+    "gates":  {
+                  "scope":  false,
+                  "review":  false,
+                  "defects":  false,
+                  "regression":  false,
+                  "obligations":  false
+              },
+    "next":  "Verify mobile profile independence and iOS login. Confirm deployment revision and remaining gates."
+}

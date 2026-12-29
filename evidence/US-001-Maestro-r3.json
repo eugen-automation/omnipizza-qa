@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-29",
+  "source": "Filtered local CLI output transcribed by host",
+  "app": "com.omnipizza.app",
+  "version": "1.1.8",
+  "target": "physical Android",
+  "runner": "Maestro 2.12.1",
+  "suite": "automation/mobile/.maestro",
+  "tag": "regression",
+  "market": "US",
+  "exit": 0,
+  "elapsed": "5m 49s",
+  "assertions": [
+    "US control visible, login fields present",
+    "pizza card visible after credentials submitted",
+    "logout and catalog navigation visible",
+    "login button absent",
+    "logout restored login button"
+  ],
+  "runs": [
+    {
+      "persona": "performance_glitch_user",
+      "seconds": 92,
+      "case": "Exploratory",
+      "result": "Pass"
+    },
+    {
+      "persona": "error_user",
+      "seconds": 104,
+      "case": "Exploratory",
+      "result": "Pass"
+    },
+    {
+      "persona": "problem_user",
+      "seconds": 84,
+      "case": "Exploratory",
+      "result": "Pass"
+    },
+    {
+      "persona": "standard_user",
+      "seconds": 69,
+      "case": "TC-004",
+      "result": "Pass"
+    }
+  ],
+  "earlier": [
+    "Smoke launch exit 1 with insufficient diagnostics",
+    "Smoke launch failed creating Windows report path with vertical bars",
+    "Corrected display names. Smoke failed screen-catalog visibility. Later filtered hierarchy contained pizza cards and nav-logout. No product failure established.",
+    "Revised assertion and logout helpers passed in separate diagnostic runs before full regression."
+  ]
+}

@@ -1,0 +1,8 @@
+appId: com.omnipizza.app
+---
+- tapOn:
+    id: "nav-logout"
+- extendedWaitUntil:
+    visible:
+      id: "btn-login"
+    timeout: 15000

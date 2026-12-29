@@ -1,0 +1,68 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const api='https://omnipizza-backend.onrender.com', web='https://omnipizza-frontend.onrender.com';
+const password=readFileSync('requirements/source/Product_Requirement_Doc.md','utf8').match(/\| `standard_user` \| `([^`]+)`/)[1];
+const headers={'X-Country-Code':'US','X-Language':'en'};
+const results=[];
+async function login(username){
+ const r=await fetch(api+'/api/auth/login',{method:'POST',redirect:'error',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({username,password}),signal:AbortSignal.timeout(40000)});
+ const b=await r.json();
+ const missing=['access_token','username','token_type','behavior'].filter(k=>!Object.hasOwn(b,k));
+ const token=typeof b.access_token==='string'&&b.access_token.trim()?b.access_token:null;
+ return {token,summary:{username,status:r.status,missing,identity:b.username===username,tokenPresent:!!token}}
+}
+for(const username of ['standard_user','problem_user','performance_glitch_user','error_user','a11y_glitch_user','security_glitch_user']){
+ try{results.push((await login(username)).summary)}catch{results.push({username,blocked:'transport or response format'})}
+}
+try{
+ const {token}=await login('standard_user');
+ if(!token)throw Error();
+ const r=await fetch(api+'/api/auth/profile',{redirect:'error',headers:{...headers,Authorization:'Bearer '+token},signal:AbortSignal.timeout(20000)});
+ const data=await r.json();
+ results.push({profile:r.status,identity:data.username==='standard_user',hasUsername:Object.hasOwn(data,'username')})
+}catch{results.push({profile:'blocked'})}
+const browser=await chromium.launch({executablePath:process.env.CHROME});
+for(const hold of [false,true]){
+ const ctx=await browser.newContext({serviceWorkers:'block'});
+ const rec={hold,events:[],browser:browser.version()};
+ results.push(rec);
+ let release;
+ const gate=new Promise(r=>release=r);
+ try{
+ await ctx.route('**/*',async route=>{
+ const url=new URL(route.request().url());
+ if(![api,web].includes(url.origin))return route.abort();
+ if(hold&&url.pathname==='/api/auth/profile'){rec.events.push('profile held');await gate}
+ await route.continue().catch(()=>{})
+ });
+ const p=await ctx.newPage();
+ p.on('response',r=>{if(r.request().method()!=='OPTIONS'&&['/api/auth/login','/api/auth/profile','/api/pizzas'].includes(new URL(r.url()).pathname))rec.events.push(new URL(r.url()).pathname+' '+r.status())});
+ await p.goto(web,{waitUntil:'domcontentloaded'});
+ const by=id=>p.getByTestId(id);
+ await by('screen-login').waitFor();
+ await by('market-US').click();
+ await by('username-desktop').fill('standard_user');
+ await by('password-desktop').fill(password);
+ await by('login-button-desktop').click();
+ await by('screen-login').waitFor({state:'hidden',timeout:20000});
+ await by('screen-catalog').waitFor({state:'visible',timeout:20000});
+ await p.locator('[data-testid^="pizza-card-"]').first().waitFor({state:'visible',timeout:15000});
+ rec.catalog=true;
+ rec.ids=await p.locator('[data-testid]').evaluateAll(es=>es.map(e=>e.dataset.testid).filter(s=>/^(screen|nav|logout|profile|catalog|user|pizza)[\w-]{0,44}$/.test(s)).slice(0,16));
+ rec.logout=await by('logout-btn').isVisible();
+ rec.persona=await p.getByText('standard_user',{exact:false}).first().isVisible();
+ rec.events.push('observed')
+ }catch(e){rec.blocked=e.name}finally{release();await ctx.close()}
+}
+await browser.close();
+for (const r of results) {
+ if(r.blocked) r.verdict='Blocked';
+ else if(r.username) r.verdict=r.status===200 && !r.missing.length && r.identity && r.tokenPresent?'Pass':'Fail';
+ else if('profile' in r) r.verdict=r.profile==='blocked'?'Blocked':r.profile===200 && r.identity?'Pass':'Fail';
+ else r.verdict=r.catalog && r.persona && r.logout && r.events.includes('/api/auth/login 200') && (!r.hold || !r.events.some(s=>s.startsWith('/api/auth/profile ')))?'Pass':'Fail';
+}
+if(results.some(r=>r.verdict!=='Pass'))process.exitCode=1;
+const output=JSON.stringify({time:new Date(),results},null,2);
+writeFileSync('evidence/US-001-live-'+Date.now()+'.json',output,{flag:'wx'});
+console.log(JSON.stringify(results))

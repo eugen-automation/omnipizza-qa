@@ -1,0 +1,85 @@
+{
+  "time": "2026-12-29T13:43:55.140Z",
+  "results": [
+    {
+      "username": "standard_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true
+    },
+    {
+      "username": "problem_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true
+    },
+    {
+      "username": "performance_glitch_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true
+    },
+    {
+      "username": "error_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true
+    },
+    {
+      "username": "a11y_glitch_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true
+    },
+    {
+      "username": "security_glitch_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true
+    },
+    {
+      "profile": 200,
+      "identity": true,
+      "hasUsername": true
+    },
+    {
+      "hold": false,
+      "events": [
+        "/api/auth/login 200",
+        "observed"
+      ],
+      "browser": "156.0.8078.4",
+      "ids": [
+        "nav-logo",
+        "nav-catalog",
+        "nav-checkout",
+        "nav-profile",
+        "logout-btn"
+      ],
+      "persona": true
+    },
+    {
+      "hold": true,
+      "events": [
+        "/api/auth/login 200",
+        "observed"
+      ],
+      "browser": "156.0.8078.4",
+      "ids": [
+        "nav-logo",
+        "nav-catalog",
+        "nav-checkout",
+        "nav-profile",
+        "logout-btn",
+        "catalog-loading"
+      ],
+      "persona": true
+    }
+  ]
+}

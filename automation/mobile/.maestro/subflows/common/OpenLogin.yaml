@@ -1,0 +1,13 @@
+appId: com.omnipizza.app
+---
+- launchApp:
+    clearState: false
+    permissions: {}
+- extendedWaitUntil:
+    visible:
+      id: "btn-market-US"
+    timeout: 30000
+- assertVisible:
+    id: "input-username"
+- assertVisible:
+    id: "input-password"

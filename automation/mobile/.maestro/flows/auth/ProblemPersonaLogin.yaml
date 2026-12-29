@@ -1,0 +1,16 @@
+appId: com.omnipizza.app
+name: "US-001 - Exploratory - problem_user"
+tags:
+  - US-001
+  - auth
+  - regression
+  - persona
+---
+- runFlow: ../../subflows/common/OpenLogin.yaml
+- runFlow:
+    file: ../../subflows/auth/Login.yaml
+    env:
+      MARKET: "US"
+      PERSONA: "problem_user"
+- runFlow: ../../subflows/assertions/AuthenticatedCatalog.yaml
+- runFlow: ../../subflows/auth/Logout.yaml

@@ -1,0 +1,19 @@
+{
+  "name": "omnipizza-qa",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "list": "playwright test --list --reporter=list",
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:web": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:controls": "node --test api/US-001.test.ts api/observations.test.ts",
+    "ci": "npm run typecheck && npm run test:controls && npm run list && npm test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
+  }
+}

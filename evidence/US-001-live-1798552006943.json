@@ -1,0 +1,110 @@
+{
+  "time": "2026-12-29T13:46:46.943Z",
+  "results": [
+    {
+      "username": "standard_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true
+    },
+    {
+      "username": "problem_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true
+    },
+    {
+      "username": "performance_glitch_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true
+    },
+    {
+      "username": "error_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true
+    },
+    {
+      "username": "a11y_glitch_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true
+    },
+    {
+      "username": "security_glitch_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true
+    },
+    {
+      "profile": 200,
+      "identity": true,
+      "hasUsername": true
+    },
+    {
+      "hold": false,
+      "events": [
+        "/api/auth/login 200",
+        "/api/pizzas 200",
+        "observed"
+      ],
+      "browser": "156.0.8078.4",
+      "ids": [
+        "nav-logo",
+        "nav-catalog",
+        "nav-checkout",
+        "nav-profile",
+        "logout-btn",
+        "screen-catalog",
+        "pizza-card-p01-desktop",
+        "pizza-image-p01",
+        "pizza-name-p01-desktop",
+        "pizza-description-p01",
+        "pizza-price-p01",
+        "pizza-card-p02-desktop",
+        "pizza-image-p02",
+        "pizza-name-p02-desktop",
+        "pizza-description-p02",
+        "pizza-price-p02"
+      ],
+      "logout": true,
+      "persona": true
+    },
+    {
+      "hold": true,
+      "events": [
+        "/api/auth/login 200",
+        "/api/pizzas 200",
+        "observed"
+      ],
+      "browser": "156.0.8078.4",
+      "ids": [
+        "nav-logo",
+        "nav-catalog",
+        "nav-checkout",
+        "nav-profile",
+        "logout-btn",
+        "screen-catalog",
+        "pizza-card-p01-desktop",
+        "pizza-image-p01",
+        "pizza-name-p01-desktop",
+        "pizza-description-p01",
+        "pizza-price-p01",
+        "pizza-card-p02-desktop",
+        "pizza-image-p02",
+        "pizza-name-p02-desktop",
+        "pizza-description-p02",
+        "pizza-price-p02"
+      ],
+      "logout": true,
+      "persona": true
+    }
+  ]
+}

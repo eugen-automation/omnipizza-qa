@@ -1,0 +1,108 @@
+{
+  "utc": "2026-12-29T14:24:25.673Z",
+  "scope": "full",
+  "status": "passed",
+  "errors": 0,
+  "rows": [
+    {
+      "project": "api",
+      "title": "US-001 AC1-2 TC-001 standard_user",
+      "status": "passed",
+      "attempt": 1,
+      "ms": 319
+    },
+    {
+      "project": "api",
+      "title": "US-001 AC1-2 TC-002 problem_user",
+      "status": "passed",
+      "attempt": 1,
+      "ms": 224
+    },
+    {
+      "project": "api",
+      "title": "US-001 AC1-2 TC-002 performance_glitch_user",
+      "status": "passed",
+      "attempt": 1,
+      "ms": 223
+    },
+    {
+      "project": "chromium",
+      "title": "US-001 AC3 TC-003",
+      "status": "passed",
+      "attempt": 1,
+      "ms": 967,
+      "engine": "161.0.8219.4"
+    },
+    {
+      "project": "api",
+      "title": "US-001 AC1-2 TC-002 error_user",
+      "status": "passed",
+      "attempt": 1,
+      "ms": 340
+    },
+    {
+      "project": "api",
+      "title": "US-001 AC1-2 EXP a11y_glitch_user",
+      "status": "passed",
+      "attempt": 1,
+      "ms": 252
+    },
+    {
+      "project": "api",
+      "title": "US-001 AC1-2 EXP security_glitch_user",
+      "status": "passed",
+      "attempt": 1,
+      "ms": 223
+    },
+    {
+      "project": "chromium",
+      "title": "US-001 AC4 PROFILE-INDEPENDENCE",
+      "status": "passed",
+      "attempt": 1,
+      "ms": 949,
+      "engine": "161.0.8219.4",
+      "profile": "absent"
+    },
+    {
+      "project": "api",
+      "title": "US-001 AC4 TC-005 standard_user",
+      "status": "passed",
+      "attempt": 1,
+      "ms": 473
+    },
+    {
+      "project": "webkit",
+      "title": "US-001 AC3 TC-003",
+      "status": "passed",
+      "attempt": 1,
+      "ms": 1925,
+      "engine": "27.2"
+    },
+    {
+      "project": "webkit",
+      "title": "US-001 AC4 PROFILE-INDEPENDENCE",
+      "status": "passed",
+      "attempt": 1,
+      "ms": 1973,
+      "engine": "27.2",
+      "profile": "absent"
+    },
+    {
+      "project": "firefox",
+      "title": "US-001 AC3 TC-003",
+      "status": "passed",
+      "attempt": 1,
+      "ms": 4802,
+      "engine": "162.0.1"
+    },
+    {
+      "project": "firefox",
+      "title": "US-001 AC4 PROFILE-INDEPENDENCE",
+      "status": "passed",
+      "attempt": 1,
+      "ms": 2937,
+      "engine": "162.0.1",
+      "profile": "absent"
+    }
+  ]
+}

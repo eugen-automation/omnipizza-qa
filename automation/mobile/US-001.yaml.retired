@@ -1,0 +1,23 @@
+appId: com.omnipizza.app
+---
+- extendedWaitUntil:
+    visible:
+      id: "btn-market-US"
+    timeout: 30000
+- tapOn:
+    id: "btn-market-US"
+- tapOn:
+    id: "btn-user-standard_user"
+- runFlow:
+    when:
+      visible:
+        id: "btn-login"
+    commands:
+      - tapOn:
+          id: "btn-login"
+- extendedWaitUntil:
+    visible:
+      id: "screen-catalog"
+    timeout: 25000
+- assertNotVisible:
+    id: "btn-login"

@@ -1,0 +1,13 @@
+appId: com.omnipizza.app
+---
+- extendedWaitUntil:
+    visible:
+      id: "card-pizza-.*"
+      index: 0
+    timeout: 30000
+- assertVisible:
+    id: "nav-logout"
+- assertVisible:
+    id: "nav-catalog"
+- assertNotVisible:
+    id: "btn-login"

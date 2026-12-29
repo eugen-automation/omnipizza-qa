@@ -1,0 +1,16 @@
+appId: com.omnipizza.app
+name: "US-001 - TC-004 - standard_user"
+tags:
+  - US-001
+  - auth
+  - regression
+  - smoke
+---
+- runFlow: ../../subflows/common/OpenLogin.yaml
+- runFlow:
+    file: ../../subflows/auth/Login.yaml
+    env:
+      MARKET: "US"
+      PERSONA: "standard_user"
+- runFlow: ../../subflows/assertions/AuthenticatedCatalog.yaml
+- runFlow: ../../subflows/auth/Logout.yaml

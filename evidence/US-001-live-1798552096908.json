@@ -1,0 +1,121 @@
+{
+  "time": "2026-12-29T13:48:16.908Z",
+  "results": [
+    {
+      "username": "standard_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true,
+      "verdict": "Pass"
+    },
+    {
+      "username": "problem_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true,
+      "verdict": "Pass"
+    },
+    {
+      "username": "performance_glitch_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true,
+      "verdict": "Pass"
+    },
+    {
+      "username": "error_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true,
+      "verdict": "Pass"
+    },
+    {
+      "username": "a11y_glitch_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true,
+      "verdict": "Pass"
+    },
+    {
+      "username": "security_glitch_user",
+      "status": 200,
+      "missing": [],
+      "identity": true,
+      "tokenPresent": true,
+      "verdict": "Pass"
+    },
+    {
+      "profile": 200,
+      "identity": true,
+      "hasUsername": true,
+      "verdict": "Pass"
+    },
+    {
+      "hold": false,
+      "events": [
+        "/api/auth/login 200",
+        "/api/pizzas 200",
+        "observed"
+      ],
+      "browser": "156.0.8078.4",
+      "catalog": true,
+      "ids": [
+        "nav-logo",
+        "nav-catalog",
+        "nav-checkout",
+        "nav-profile",
+        "logout-btn",
+        "screen-catalog",
+        "pizza-card-p01-desktop",
+        "pizza-image-p01",
+        "pizza-name-p01-desktop",
+        "pizza-description-p01",
+        "pizza-price-p01",
+        "pizza-card-p02-desktop",
+        "pizza-image-p02",
+        "pizza-name-p02-desktop",
+        "pizza-description-p02",
+        "pizza-price-p02"
+      ],
+      "logout": true,
+      "persona": true,
+      "verdict": "Pass"
+    },
+    {
+      "hold": true,
+      "events": [
+        "/api/auth/login 200",
+        "/api/pizzas 200",
+        "observed"
+      ],
+      "browser": "156.0.8078.4",
+      "catalog": true,
+      "ids": [
+        "nav-logo",
+        "nav-catalog",
+        "nav-checkout",
+        "nav-profile",
+        "logout-btn",
+        "screen-catalog",
+        "pizza-card-p01-desktop",
+        "pizza-image-p01",
+        "pizza-name-p01-desktop",
+        "pizza-description-p01",
+        "pizza-price-p01",
+        "pizza-card-p02-desktop",
+        "pizza-image-p02",
+        "pizza-name-p02-desktop",
+        "pizza-description-p02",
+        "pizza-price-p02"
+      ],
+      "logout": true,
+      "persona": true,
+      "verdict": "Pass"
+    }
+  ]
+}
