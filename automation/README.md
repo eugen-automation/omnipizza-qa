@@ -1,6 +1,6 @@
 # OmniPizza Playwright • US-001
 
-From automation/ use Node 26, npm ci --ignore-scripts and npx playwright install --only-shell chromium firefox webkit on an approved test machine. Windows PowerShell can use npm.cmd and npx.cmd. The lockfile pins Playwright Test 1.66.1. Keep the sibling requirements folder available for the synthetic PRD fixture.
+From automation/ use Node 26, npm ci --ignore-scripts and npx playwright install --only-shell chromium firefox webkit on an approved test machine. Windows PowerShell can use npm.cmd and npx.cmd. The lockfile pins Playwright Test 1.66.1. See [static login setup](../test-data/README.md) before live runs.
 
 | Command | Scope |
 | --- | --- |

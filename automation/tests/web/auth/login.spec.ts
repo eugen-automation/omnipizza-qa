@@ -1,11 +1,12 @@
 import { isProfile } from '../../../helpers/observations';
 import { test, expect } from '../../../fixtures/test';
 import { api, loginPath, profilePath } from '../../../config/sandbox';
-import { fixturePassword, standard } from '../../../data/personas';
+import { account } from '../../../config/environment.cjs';
 
 for (const hold of [false, true]) {
   const scenario = hold ? 'AC4 PROFILE-INDEPENDENCE' : 'AC3 TC-003';
   test('US-001 ' + scenario, async ({page, login, catalog}, info) => {
+    const { username: standard, password } = account('STANDARD');
     const profileURL = (url: URL) => isProfile(url, api, profilePath);
     let pending = false;
     let received = false;
@@ -28,7 +29,7 @@ for (const hold of [false, true]) {
       await expect(catalog.logout).toBeHidden();
       const [response] = await Promise.all([
         page.waitForResponse(r => r.url() === api + loginPath && r.request().method() === 'POST'),
-        login.submit(standard, fixturePassword())
+        login.submit(standard, password)
       ]);
       expect(response.status()).toBe(200);
       await expect(login.screen).toBeHidden();

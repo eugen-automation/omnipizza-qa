@@ -1,4 +1,4 @@
-appId: com.omnipizza.app
+appId: ${MAESTRO_APP_ID}
 ---
 - tapOn:
     id: "btn-market-${MARKET}"
@@ -9,7 +9,7 @@ appId: com.omnipizza.app
 - tapOn:
     id: "input-password"
 - eraseText
-- inputText: "${MAESTRO_FIXTURE_PASSWORD}"
+- inputText: "${LOGIN_PASSWORD}"
 - hideKeyboard
 - tapOn:
     id: "btn-login"

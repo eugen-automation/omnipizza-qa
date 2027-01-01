@@ -1,4 +1,4 @@
-appId: com.omnipizza.app
+appId: ${MAESTRO_APP_ID}
 name: "US-001 - TC-004 - standard_user"
 tags:
   - US-001
@@ -11,6 +11,7 @@ tags:
     file: ../../subflows/auth/Login.yaml
     env:
       MARKET: "US"
-      PERSONA: "standard_user"
+      PERSONA: "${MAESTRO_USER_STANDARD}"
+      LOGIN_PASSWORD: "${MAESTRO_PASSWORD_STANDARD}"
 - runFlow: ../../subflows/assertions/AuthenticatedCatalog.yaml
 - runFlow: ../../subflows/auth/Logout.yaml
